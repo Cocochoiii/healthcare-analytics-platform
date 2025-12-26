@@ -1,0 +1,316 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==================== Base Styles ==================== */
+@layer base {
+  :root {
+    --background: 8 12 20;
+    --foreground: 241 245 249;
+    --card: 15 23 42;
+    --card-foreground: 241 245 249;
+    --primary: 59 130 246;
+    --accent: 6 182 212;
+    --success: 16 185 129;
+    --warning: 245 158 11;
+    --danger: 244 63 94;
+  }
+
+  * {
+    @apply border-slate-800/50;
+  }
+
+  html {
+    @apply antialiased scroll-smooth;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  body {
+    @apply bg-slate-950 text-slate-100 font-sans;
+    background-image: 
+      radial-gradient(ellipse 80% 80% at 50% -20%, rgba(59, 130, 246, 0.15), transparent),
+      radial-gradient(ellipse 60% 60% at 100% 100%, rgba(6, 182, 212, 0.1), transparent);
+    min-height: 100vh;
+  }
+
+  ::selection {
+    @apply bg-primary-500/30 text-white;
+  }
+
+  ::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-slate-900/50;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-700 rounded-full hover:bg-slate-600 transition-colors;
+  }
+}
+
+/* ==================== Component Styles ==================== */
+@layer components {
+  /* Glass Cards */
+  .glass-card {
+    @apply bg-slate-900/60 backdrop-blur-xl border border-white/[0.08] rounded-2xl shadow-card;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.8) 0%, rgba(30, 41, 59, 0.6) 100%);
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300 hover:border-white/[0.15] hover:shadow-card-hover hover:-translate-y-0.5;
+  }
+
+  .glass-panel {
+    @apply bg-slate-900/80 backdrop-blur-xl border border-white/[0.08] rounded-xl;
+  }
+
+  /* Stats Cards */
+  .stat-card {
+    @apply glass-card p-6 relative overflow-hidden;
+  }
+
+  .stat-card::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-br from-white/[0.02] to-transparent pointer-events-none;
+  }
+
+  .stat-value {
+    @apply text-3xl font-bold tracking-tight;
+  }
+
+  .stat-label {
+    @apply text-sm text-slate-400 font-medium;
+  }
+
+  /* Chart Container */
+  .chart-container {
+    @apply glass-card p-6;
+  }
+
+  .chart-title {
+    @apply text-lg font-semibold text-white mb-1;
+  }
+
+  .chart-subtitle {
+    @apply text-sm text-slate-400 mb-4;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-900 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-gradient-to-r from-primary-500 to-primary-600 text-white hover:from-primary-600 hover:to-primary-700 focus:ring-primary-500 shadow-lg shadow-primary-500/25;
+  }
+
+  .btn-secondary {
+    @apply btn bg-slate-800/80 text-slate-200 border border-slate-700/50 hover:bg-slate-700/80 hover:border-slate-600/50 focus:ring-slate-500;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent text-slate-400 hover:text-white hover:bg-white/5;
+  }
+
+  .btn-danger {
+    @apply btn bg-danger-500/15 text-danger-400 border border-danger-500/30 hover:bg-danger-500/25 focus:ring-danger-500;
+  }
+
+  .btn-success {
+    @apply btn bg-success-500/15 text-success-400 border border-success-500/30 hover:bg-success-500/25 focus:ring-success-500;
+  }
+
+  .btn-icon {
+    @apply p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/5 transition-colors;
+  }
+
+  /* Inputs */
+  .input {
+    @apply w-full px-4 py-3 bg-slate-800/50 border border-slate-700/50 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500/50 transition-all;
+  }
+
+  .input-with-icon {
+    @apply pl-12;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-slate-300 mb-2;
+  }
+
+  .select {
+    @apply input appearance-none cursor-pointer pr-10;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-size: 1.25rem;
+    background-position: right 0.75rem center;
+    background-repeat: no-repeat;
+  }
+
+  /* Badges */
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium;
+  }
+
+  .badge-primary {
+    @apply badge bg-primary-500/15 text-primary-400 border border-primary-500/20;
+  }
+
+  .badge-success {
+    @apply badge bg-success-500/15 text-success-400 border border-success-500/20;
+  }
+
+  .badge-warning {
+    @apply badge bg-warning-500/15 text-warning-400 border border-warning-500/20;
+  }
+
+  .badge-danger {
+    @apply badge bg-danger-500/15 text-danger-400 border border-danger-500/20;
+  }
+
+  .badge-neutral {
+    @apply badge bg-slate-500/15 text-slate-400 border border-slate-500/20;
+  }
+
+  /* Tables */
+  .table-container {
+    @apply glass-card overflow-hidden;
+  }
+
+  .data-table {
+    @apply w-full;
+  }
+
+  .data-table thead {
+    @apply bg-slate-800/50 border-b border-slate-700/50;
+  }
+
+  .data-table th {
+    @apply px-6 py-4 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider;
+  }
+
+  .data-table td {
+    @apply px-6 py-4 text-sm text-slate-300 whitespace-nowrap;
+  }
+
+  .data-table tbody tr {
+    @apply border-b border-slate-800/50 transition-colors hover:bg-white/[0.02];
+  }
+
+  /* Vital Cards */
+  .vital-card {
+    @apply glass-card p-4 text-center;
+  }
+
+  .vital-value {
+    @apply text-2xl font-bold;
+  }
+
+  .vital-value.normal { @apply text-emerald-400; }
+  .vital-value.low { @apply text-blue-400; }
+  .vital-value.high { @apply text-amber-400; }
+  .vital-value.critical { @apply text-rose-400; }
+
+  .vital-label {
+    @apply text-xs text-slate-500 mt-1;
+  }
+
+  /* Alert Items */
+  .alert-item {
+    @apply flex items-start gap-4 p-4 rounded-xl transition-all;
+  }
+
+  .alert-item.critical { @apply bg-rose-500/10 border border-rose-500/20; }
+  .alert-item.high { @apply bg-amber-500/10 border border-amber-500/20; }
+  .alert-item.medium { @apply bg-blue-500/10 border border-blue-500/20; }
+  .alert-item.low { @apply bg-slate-500/10 border border-slate-500/20; }
+
+  .alert-icon {
+    @apply flex-shrink-0 w-10 h-10 rounded-xl flex items-center justify-center;
+  }
+
+  .alert-icon.critical { @apply bg-rose-500/20 text-rose-400; }
+  .alert-icon.high { @apply bg-amber-500/20 text-amber-400; }
+  .alert-icon.medium { @apply bg-blue-500/20 text-blue-400; }
+  .alert-icon.low { @apply bg-slate-500/20 text-slate-400; }
+
+  /* Loading States */
+  .loading-spinner {
+    @apply w-8 h-8 border-2 border-primary-500/30 border-t-primary-500 rounded-full animate-spin;
+  }
+
+  .skeleton {
+    @apply bg-slate-800/50 rounded-lg animate-pulse;
+  }
+
+  /* Sidebar */
+  .sidebar-nav-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 transition-all duration-200 hover:text-white hover:bg-white/5;
+  }
+
+  .sidebar-nav-item.active {
+    @apply bg-primary-500/10 text-white font-medium;
+  }
+
+  /* Page Transitions */
+  .page-enter {
+    @apply opacity-0 translate-y-2;
+  }
+
+  .page-enter-active {
+    @apply opacity-100 translate-y-0 transition-all duration-300;
+  }
+}
+
+/* ==================== Utility Styles ==================== */
+@layer utilities {
+  .gradient-border {
+    @apply relative;
+  }
+
+  .gradient-border::before {
+    content: '';
+    @apply absolute inset-0 rounded-2xl p-[1px] bg-gradient-to-br from-primary-500/20 via-transparent to-accent-500/20 pointer-events-none;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-400 to-accent-400;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ==================== Recharts Customization ==================== */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: rgba(148, 163, 184, 0.1);
+}
+
+.recharts-tooltip-wrapper {
+  outline: none !important;
+}
+
+.recharts-default-tooltip {
+  @apply glass-panel !bg-slate-900/95 !border-slate-700/50 !rounded-xl shadow-xl;
+}
+
+.recharts-tooltip-label {
+  @apply text-slate-400 text-xs mb-2;
+}
+
+.recharts-tooltip-item {
+  @apply text-sm font-medium;
+}
